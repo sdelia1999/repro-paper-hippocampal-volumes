@@ -10,6 +10,8 @@ import datalad.api as dl
 from sklearn import model_selection
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import classification_report
+from sklearn.preprocessing import MinMaxScaler
+
 
 
 # global variables
@@ -55,6 +57,13 @@ def knn(df):
     X_train, X_test, Y_train, Y_test = model_selection.train_test_split(X, Y,
                                                                         test_size=test_size,
                                                                         random_state=seed)
+    # Scale the feature matrix before classification
+    scaler = MinMaxScaler()
+    # Scaler parameters are learned only from the training set
+    X_train = scaler.fit_transform(X_train)
+    # And then applied to the test set as well (no peaking!)
+    X_test = scaler.transform(X_test)
+    
     # Fit the model and make predictions on the test dataset
     knn = KNeighborsClassifier()
     knn.fit(X_train, Y_train)

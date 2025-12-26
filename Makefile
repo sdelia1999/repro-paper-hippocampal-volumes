@@ -7,9 +7,11 @@ all: main.pdf
 # This rule is executed last, and renders the full PDF from the manuscript with latexmk.
 # The -g flag is used to *always* process the document, even if no changes have been made to it.
 
-main.pdf: main.tex references.bib install results_def.tex
-	@echo "# Building PDF..."
-	@$(CHRONIC) latexmk -pdf -g $<
+main.pdf: main.tex references.bib results_def.tex
+	pdflatex $<
+	bibtex $(basename $<)
+	pdflatex $<
+	pdflatex $<
 
 
 # Before executing the script, ensure that all dependencies are installed.
